@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VietTravel - Tạo mới Tour</title>
+    <style>
+        :root {
+            --primary-color: #003580; /* Màu xanh VietTravel */
+            --error-color: #d32f2f;
+            --border-color: #cccccc;
+            --bg-color: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box; /* Quan trọng để padding không làm tràn width */
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(0,53,128,0.2);
+        }
+
+        /* Styling cho thông báo lỗi */
+        .error-text {
+            color: var(--error-color);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .global-error {
+            background-color: #ffebee;
+            border-left: 4px solid var(--error-color);
+            padding: 10px;
+            margin-bottom: 20px;
+            color: var(--error-color);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #00224d;
+        }
+
+
+         {
+            border: 1px solid var(--error-color) !important;
+            background-color: #fff8f8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Quản lý Tour VietTravel</h2>
+
+    <form th:action="@{/tour/create}" th:object="${tourDto}" method="post">
+
+        <div class="global-error" th:if="${#fields.hasGlobalErrors()}">
+            <div th:each="err : ${#fields.globalErrors()}" th:text="${err}"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Mã Tour:</label>
+            <input type="text" th:field="*{tourCode}"
+                   th:class="${#fields.hasErrors('tourCode')} ? 'input-error' : ''"
+                   placeholder="Ví dụ: VN_12345 hoặc INT_12345"/>
+            <div class="error-text" th:if="${#fields.hasErrors('tourCode')}" th:errors="*{tourCode}"></div>
+        </div>
+
+        <div style="display: flex; gap: 15px;">
+            <div class="form-group" style="flex: 1;">
+                <label>Giá người lớn:</label>
+                <input type="number" th:field="*{adultPrice}"
+                       th:class="${#fields.hasErrors('adultPrice')} ? 'input-error' : ''"/>
+                <div class="error-text" th:if="${#fields.hasErrors('adultPrice')}" th:errors="*{adultPrice}"></div>
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label>Giá trẻ em:</label>
+                <input type="number" th:field="*{childPrice}"
+                       th:class="${#fields.hasErrors('childPrice')} ? 'input-error' : ''"/>
+                <div class="error-text" th:if="${#fields.hasErrors('childPrice')}" th:errors="*{childPrice}"></div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Ngày khởi hành:</label>
+            <input type="date" th:field="*{startDate}"
+                   th:class="${#fields.hasErrors('startDate')} ? 'input-error' : ''"/>
+            <div class="error-text" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Ngày kết thúc:</label>
+            <input type="date" th:field="*{endDate}"
+                   th:class="${#fields.hasGlobalErrors()} ? 'input-error' : ''"/>
+        </div>
+
+        <button type="submit">TẠO TOUR MỚI</button>
+    </form>
+</div>
+
+</body>
+</html>
